@@ -86,7 +86,6 @@ svg{display:block}
 .intro-foot{position:absolute;inset-inline:0;display:grid;justify-items:center;padding-inline:20px;text-align:center;color:var(--lilac);font-size:clamp(14px,1.5vw,19px);line-height:1.7}
 .intro-bar{margin-block-start:28px;width:130px;height:5px;border-radius:99px;background:rgb(255 255 255/.18);overflow:hidden}
 .intro-bar i{display:block;will-change:transform;height:100%;border-radius:99px;background:var(--orange);transform-origin:100% 50%;transform:scaleX(0)}
-.intro-skip{position:absolute;inset-block-start:14px;inset-inline-end:14px;min-width:64px;min-height:44px;padding:6px 18px;border:0;border-radius:12px;background:rgb(255 255 255/.14);color:#fff;font-weight:700;font-size:15px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--primary);color:#fff;overflow:hidden;overflow:clip}
@@ -389,7 +388,6 @@ html:not(.js) .replay{display:none}
       <use class="k-pen" href="#l-pen" fill="#F1A52A" opacity="0"/>
     </svg>
   </div>
-  <button class="intro-skip" type="button">تخطي</button>
 </div>
 
 <a class="to-content" href="#main">انتقل إلى المحتوى</a>
@@ -787,7 +785,7 @@ const STORE_LINKS = {
   const $ = s => box.querySelector(s);
   const el = { cover: $('.intro-cover'), chrome: $('.intro-chrome'), foot: $('.intro-foot'), tag: $('.intro-tag'), bar: $('.intro-bar i'),
     arcO: $('.arc-o'), arcP: $('.arc-p'), logo: $('.intro-logo'), lower: $('.k-lower'), upper: $('.k-upper'), sub: $('.k-sub'),
-    ink: $('.k-ink'), letters: $('.k-letters'), dot: $('.k-dot'), pen: $('.k-pen'), skip: $('.intro-skip') };
+    ink: $('.k-ink'), letters: $('.k-letters'), dot: $('.k-dot'), pen: $('.k-pen') };
   const target = document.querySelector('.brand .logo-svg');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const written = new WeakMap();                  // skip attributes that did not change, so finished parts are not repainted
@@ -873,7 +871,7 @@ const STORE_LINKS = {
     else if (phase === 'fly') { fly(easeInOutCubic(Math.min(clock / FLIGHT, 1))); if (clock >= FLIGHT) return finish(); }
     raf = requestAnimationFrame(tick);
   }
-  function next(p) { phase = p; clock = 0; if (p === 'exit') el.skip.style.opacity = 0; }
+  function next(p) { phase = p; clock = 0; }
   function begin() {
     clearTimeout(window.introGuard);
     try { sessionStorage.setItem('sanasaa-intro', '1'); } catch (e) {}
@@ -886,7 +884,7 @@ const STORE_LINKS = {
       });
     }
     root.classList.add('intro-on');
-    el.chrome.style.opacity = 1; el.skip.style.opacity = '';
+    el.chrome.style.opacity = 1;
     layout(); fly(0);
   }
   function play() {
@@ -909,7 +907,6 @@ const STORE_LINKS = {
   }
 
   box.addEventListener('pointerdown', skip);
-  el.skip.addEventListener('click', skip);
   addEventListener('keydown', e => { if (phase !== 'idle' && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skip(); });
   box.addEventListener('wheel', e => { e.preventDefault(); skip(); }, { passive: false });
   box.addEventListener('touchmove', skip, { passive: true });
